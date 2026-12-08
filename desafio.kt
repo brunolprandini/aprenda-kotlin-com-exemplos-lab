@@ -1,21 +1,78 @@
 // [Template no Kotlin Playground](https://pl.kotl.in/WcteahpyN)
 
-enum class Nivel { BASICO, INTERMEDIARIO, DIFICIL }
 
-class Usuario
+enum class Nivel {
+    BASICO,
+    INTERMEDIARIO,
+    DIFICIL
+}
 
-data class ConteudoEducacional(var nome: String, val duracao: Int = 60)
+class Usuario(val nome: String)
 
-data class Formacao(val nome: String, var conteudos: List<ConteudoEducacional>) {
+data class ConteudoEducacional(
+    var nome: String,
+    val duracao: Int = 60
+)
+
+data class Formacao(
+    val nome: String,
+    val nivel: Nivel,
+    var conteudos: List<ConteudoEducacional>
+) {
 
     val inscritos = mutableListOf<Usuario>()
-    
+
     fun matricular(usuario: Usuario) {
-        TODO("Utilize o parâmetro $usuario para simular uma matrícula (usar a lista de $inscritos).")
+        inscritos.add(usuario)
+        println("${usuario.nome} matriculado na formação $nome!")
+    }
+
+    fun listarInscritos() {
+        println("\nAlunos inscritos em $nome:")
+
+        inscritos.forEach {
+            println("- ${it.nome}")
+        }
+    }
+
+    fun listarConteudos() {
+        println("\nConteúdos da formação $nome:")
+
+        conteudos.forEach {
+            println("- ${it.nome} (${it.duracao} minutos)")
+        }
     }
 }
 
 fun main() {
-    TODO("Analise as classes modeladas para este domínio de aplicação e pense em formas de evoluí-las.")
-    TODO("Simule alguns cenários de teste. Para isso, crie alguns objetos usando as classes em questão.")
+
+    // Criando usuários
+    val aluno1 = Usuario("Vitória")
+    val aluno2 = Usuario("Gabriela")
+    val aluno3 = Usuario("Caroline")
+
+    // Criando conteúdos educacionais
+    val kotlin = ConteudoEducacional("Introdução ao Kotlin", 120)
+    val poo = ConteudoEducacional("Programação Orientada a Objetos", 90)
+    val android = ConteudoEducacional("Desenvolvimento Android", 180)
+
+    // Criando formação
+    val formacaoAndroid = Formacao(
+        nome = "Desenvolvimento Android com Kotlin",
+        nivel = Nivel.INTERMEDIARIO,
+        conteudos = listOf(kotlin, poo, android)
+    )
+
+    // Realizando matrículas
+    formacaoAndroid.matricular(aluno1)
+    formacaoAndroid.matricular(aluno2)
+    formacaoAndroid.matricular(aluno3)
+
+    // Exibindo informações
+    println("\nFormação: ${formacaoAndroid.nome}")
+    println("Nível: ${formacaoAndroid.nivel}")
+
+    formacaoAndroid.listarConteudos()
+    formacaoAndroid.listarInscritos()
 }
+
